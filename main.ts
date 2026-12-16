@@ -1,22 +1,18 @@
-// Twin Postcards hand-in program.
-// Copies the playable game and its screenshots into the output folder and
-// writes the dossier the judges read, using the kit library in vendor/.
-import { cpSync, mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+// Twin Windows entry point: builds the make.fun dossier for this repository.
+// Run with Node 22:  MAKEFUN_OUTPUT_DIR=out node main.ts
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { buildDossier } from "./vendor/makefun-game.ts";
 
-const root = dirname(fileURLToPath(import.meta.url));
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || ".";
 mkdirSync(outDir, { recursive: true });
-cpSync(join(root, "game"), join(outDir, "game"), { recursive: true });
-cpSync(join(root, "screenshots"), join(outDir, "screenshots"), { recursive: true });
 
-const dossier = buildDossier(root, {
+const dossier = buildDossier(".", {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
+  game_max_files: 993,
+  game_max_bytes: 50331648,
 });
+
 writeFileSync(join(outDir, "dossier.json"), dossier);
-console.log("Twin Postcards dossier written to " + join(outDir, "dossier.json") +
-  " (" + dossier.length + " bytes)");
+console.log("Twin Windows dossier written:", dossier.length, "bytes ->", join(outDir, "dossier.json"));

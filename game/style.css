@@ -1,49 +1,33 @@
-/* Twin Postcards page shell: a warm desk the two postcards rest on. */
+/* Twin Windows shell: a deep plum room so the two lit windows carry the page. */
 * { box-sizing: border-box; }
-
-html, body {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
-  background: #171126;
-}
-
+html, body { margin: 0; padding: 0; min-height: 100%; }
 body {
-  display: grid;
-  place-items: center;
-  min-height: 100vh;
   background:
-    radial-gradient(1100px 520px at 50% -8%, #3b2a63 0%, rgba(59, 42, 99, 0) 62%),
-    radial-gradient(820px 460px at 88% 108%, #123a4a 0%, rgba(18, 58, 74, 0) 60%),
-    linear-gradient(160deg, #1d1533 0%, #171126 55%, #100b20 100%);
+    radial-gradient(1100px 620px at 50% 18%, #4a2b57 0%, #2b1838 55%, #170d22 100%);
   font-family: Georgia, "Times New Roman", serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
 }
-
-#stage {
-  position: relative;
-  width: min(1280px, 100vw);
-}
-
+#stage { position: relative; line-height: 0; }
 #board {
-  display: block;
-  width: 100%;
+  width: min(1280px, 100vw);
   height: auto;
+  aspect-ratio: 16 / 9;
   border-radius: 14px;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 4px 18px rgba(0, 0, 0, 0.45);
-  outline: none;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 214, 150, .18);
   cursor: crosshair;
-  touch-action: manipulation;
-  user-select: none;
-  -webkit-user-select: none;
+  background: #241233;
 }
-
-#board:focus-visible {
-  box-shadow: 0 0 0 3px #ffd166, 0 24px 70px rgba(0, 0, 0, 0.55);
-}
-
 #fallback {
-  display: none;
-  color: #f4ead5;
+  position: absolute;
+  inset: auto 0 -28px 0;
+  margin: 0;
   text-align: center;
-  padding: 2rem 1rem;
+  color: #cdb8dd;
+  font-size: 13px;
+  line-height: 1.4;
+  display: none;
 }
